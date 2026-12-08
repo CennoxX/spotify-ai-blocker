@@ -49,16 +49,6 @@ jobs:
           git add SpotifyAiArtists.csv
           git commit -m "Add AI artist: \"${{ steps.review.outputs.artist_name }}\" (ID: ${{ steps.review.outputs.artist_id }}) fixes #${{ github.event.issue.number }}" || exit 0
 
-          # Reconcile with any commits that landed on main since checkout,
-          # relying on the built-in `merge=union` driver declared in
-          # .gitattributes for SpotifyAiArtists.csv (no custom driver needed).
-          for i in 1 2 3 4 5; do
-            git fetch origin main
-            git merge --no-edit origin/main && break
-            echo "Merge attempt $i failed, retrying..."
-            sleep $((RANDOM % 5 + 1))
-          done
-
           # Parallel runs can re-add lines during union merges: drop exact
           # duplicate lines (keeps first occurrence and order) before each push.
           dedupe() {
@@ -70,15 +60,31 @@ jobs:
             fi
           }
 
-          # Push with retry in case another run landed a commit in the meantime.
-          for i in 1 2 3 4 5; do
+          # Many runs can start at once (e.g. several issues labeled together),
+          # so keep retrying with jitter: reconcile with main (relying on the
+          # built-in `merge=union` driver declared in .gitattributes for
+          # SpotifyAiArtists.csv), deduplicate, push. Fail the step if the
+          # commit never lands, so a lost push is not reported as success.
+          pushed=false
+          for i in $(seq 1 40); do
+            git fetch origin main
+            if ! git merge --no-edit origin/main; then
+              echo "Merge attempt $i failed, retrying..."
+              git merge --abort || true
+              sleep $((RANDOM % 8 + 2))
+              continue
+            fi
             dedupe
             if git push origin HEAD:main; then
-              echo "Push succeeded."
+              echo "Push succeeded on attempt $i."
+              pushed=true
               break
             fi
-            echo "Push attempt $i failed, fetching and retrying..."
-            git fetch origin main
-            git merge --no-edit origin/main
-            sleep $((RANDOM % 5 + 1))
+            echo "Push attempt $i failed, retrying..."
+            sleep $((RANDOM % 8 + 2))
           done
+
+          if [ "$pushed" != "true" ]; then
+            echo "::error::Could not push the AI artist commit after 40 attempts."
+            exit 1
+          fi
