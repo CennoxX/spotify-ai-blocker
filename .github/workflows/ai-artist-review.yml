@@ -9,7 +9,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: review-ai-artist
+  group: review-ai-artist-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
