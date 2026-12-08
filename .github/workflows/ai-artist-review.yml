@@ -59,8 +59,20 @@ jobs:
             sleep $((RANDOM % 5 + 1))
           done
 
+          # Parallel runs can re-add lines during union merges: drop exact
+          # duplicate lines (keeps first occurrence and order) before each push.
+          dedupe() {
+            awk '!seen[$0]++' SpotifyAiArtists.csv > SpotifyAiArtists.csv.tmp
+            mv SpotifyAiArtists.csv.tmp SpotifyAiArtists.csv
+            if ! git diff --quiet -- SpotifyAiArtists.csv; then
+              git add SpotifyAiArtists.csv
+              git commit -m "Remove duplicate lines from SpotifyAiArtists.csv"
+            fi
+          }
+
           # Push with retry in case another run landed a commit in the meantime.
           for i in 1 2 3 4 5; do
+            dedupe
             if git push origin HEAD:main; then
               echo "Push succeeded."
               break
