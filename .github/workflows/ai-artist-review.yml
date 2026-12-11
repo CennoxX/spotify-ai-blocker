@@ -50,14 +50,12 @@ jobs:
           git commit -m "Add AI artist: \"${{ steps.review.outputs.artist_name }}\" (ID: ${{ steps.review.outputs.artist_id }}) fixes #${{ github.event.issue.number }}" || exit 0
 
           # Parallel runs can re-add lines during union merges: drop exact
-          # duplicate lines (keeps first occurrence and order) before each push.
+          # duplicate lines (keeps first occurrence, order and the trailing
+          # newline state) before each push.
           dedupe() {
-            awk '!seen[$0]++' SpotifyAiArtists.csv > SpotifyAiArtists.csv.tmp
-            mv SpotifyAiArtists.csv.tmp SpotifyAiArtists.csv
-            if ! git diff --quiet -- SpotifyAiArtists.csv; then
-              git add SpotifyAiArtists.csv
-              git commit -m "Remove duplicate lines from SpotifyAiArtists.csv"
-            fi
+            perl -i -ne 'print unless $seen{s/\n\z//r}++' SpotifyAiArtists.csv
+            git diff --quiet -- SpotifyAiArtists.csv ||
+              git commit -m "Remove duplicate lines from SpotifyAiArtists.csv" -- SpotifyAiArtists.csv
           }
 
           # Many runs can start at once (e.g. several issues labeled together),
