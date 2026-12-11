@@ -63,6 +63,7 @@ Spotify AI Music Blocker combines community submissions with artists imported fr
 - [Zoundhub](https://github.com/xoundbyte/zoundhub) – Curated list of AI artists across platforms (formerly [Soul Over AI](https://github.com/xoundbyte/soul-over-ai))
 - [Spotify AI Blocklist](https://github.com/eye-wave/spotify-ai-blocklist) – AI blocklist for Spicetify
 - [Spotify AI Band Blocker](https://github.com/Reginald-Gillespie/Spotify-AI-Band-Blocker) – Spicetify plugin to block AI artists
+- [Nibblez](https://github.com/iGerman00/Nibblez) - iOS tweak for YouTube Music to block AI artists
 - [loved.music AI Artists](https://github.com/gounetmusic/loved-music-ai-artists) – Hand-verified list of AI artists
 
 ## FAQ
