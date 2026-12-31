@@ -52,19 +52,47 @@ Spotify AI Music Blocker combines community submissions with artists imported fr
 - [loved.music AI Artists](https://github.com/gounetmusic/loved-music-ai-artists) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit loved.music with a link to https://loved.music
 - [Zoundhub](https://github.com/xoundbyte/zoundhub) (formerly [Soul Over AI](https://github.com/xoundbyte/soul-over-ai) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 - [Spotify AI Blocklist](https://github.com/eye-wave/spotify-ai-blocklist) – GPL-3.0
+- [SlopTracker](https://sloptracker.org)
+- [Spotify Slop List](https://github.com/TheMrMilchmann/spotify-slop-list)
+- [Cevval YouTube AI Blocklist](https://github.com/cevvalkoala/CevvalYoutubeAIBlocklist) – Unlicense
 
-## Similar Projects
-- [SubmitHub AI Song Checker](https://www.submithub.com/story/ai-song-checker) – Tool to detect AI-generated songs
-- [AI Music Detector](https://www.aimusicdetect.com/) – Song checker that takes an audio file
-- [Is This Song AI](https://isthissongai.app/) – Song checker that takes a Spotify, Apple Music, Deezer or YouTube link or an audio file
-- [AI-Music Detection](https://github.com/deezer/ismir25-ai-music-detector) – Code for Deezer’s AI music tagging system
-- [Identifying Counterfeit Songs](https://openreview.net/forum?id=PY7KSh29Z8) – Paper about large-scale AI song detection datasets
-- [Using AI To Detect AI Music](https://www.youtube.com/watch?v=QVXfcIb3OKo) – YouTube video on identifying AI music
-- [Zoundhub](https://github.com/xoundbyte/zoundhub) – Curated list of AI artists across platforms (formerly [Soul Over AI](https://github.com/xoundbyte/soul-over-ai))
+Submissions are checked with the [SubmitHub AI Song Checker](https://www.submithub.com/ai-song-checker).
+
+## Projects Using This List
+These projects use [SpotifyAiArtists.csv](SpotifyAiArtists.csv) as a data source.
+
+**Spotify**
+- [Spotify AI Blocker Extension](https://github.com/trevonerd/spotify-ai-blocker-extension) – Chrome extension to block AI artists
+- [PurePlay](https://github.com/AsTheSeaRises/PurePlay) – Chrome extension to block AI artists
+- [Songify](https://github.com/songify-rocks/Songify) – Current-song tool for streamers with artist blocklist import
+- [Rustify (PabloSoage)](https://github.com/PabloSoage/Rustify) – Cross-platform music player for your Spotify library
+- [Rustify (vtvz)](https://github.com/vtvz/rustify) – Telegram bot to skip AI music on Spotify
+- [ShadeTube](https://github.com/shadesofdeath/ShadeTube) – Windows player for your Spotify library
+- [Marble](https://github.com/jinbao4/Marble) – Spotify client written in Rust
+- [Playlist Manager](https://github.com/JochemKuipers/playlists-manager-app) – Spicetify app to manage playlists
+- [fav-songs-py](https://github.com/nikkolaka/fav-songs-py) – Builds playlists from the songs you listen to
 - [Spotify AI Blocklist](https://github.com/eye-wave/spotify-ai-blocklist) – AI blocklist for Spicetify
-- [Spotify AI Band Blocker](https://github.com/Reginald-Gillespie/Spotify-AI-Band-Blocker) – Spicetify plugin to block AI artists
-- [Nibblez](https://github.com/iGerman00/Nibblez) - iOS tweak for YouTube Music to block AI artists by name
-- [loved.music AI Artists](https://github.com/gounetmusic/loved-music-ai-artists) – Hand-verified list of AI artists
+
+**YouTube Music**
+- [Flow AIlist](https://github.com/Flow-Tube/AIlist) – AI music list for YouTube Music, used by [Flow](https://github.com/Flow-Tube/Flow), [Flow Desktop](https://github.com/Flow-Tube/Flow-Desktop) and [Zenith Player](https://github.com/tonieninja/zenith-player)
+- [YTM AI Artist Song Blocker](https://github.com/firemountainpeak-lang/YTM-AI-Artist-Song-Blocker) – Chrome extension to block AI artists
+- [Nibblez](https://github.com/iGerman00/Nibblez) – iOS tweak to block AI artists by name
+- [Depurate](https://github.com/RabehX/Depurate) – Cleans up the YouTube apps on rooted Android
+- [Morphe Patches (OrangeTree)](https://github.com/OrangeTree-Dev/Morphe-Patches) – Android patch to tag AI artists
+- [Deviload](https://github.com/Pronexsteam/deviload) – Desktop app for music and video
+- [Dial](https://github.com/shteeeb/Dial) – Music client focused on the Speed Dial feature
+- [ChordPlay](https://github.com/code4nigel/ChordPlay) – Android client
+- [YouPlay](https://github.com/Sayan201/YouPlay) – Android client
+- [Lily](https://github.com/Visxoz/lily) – Windows client, also for [iOS](https://github.com/Visxoz/Lily-ios)
+- [SoundLibert](https://github.com/VasilKotik/SoundLibert) – Windows player
+
+**Multiple platforms**
+- [Trackhop](https://github.com/xlollx/Trackhop) – Playlist sync between streaming services
+- [Ink Music](https://github.com/inkappdev/ink-music) – Music player for Android, Mac, Windows and Linux
+- [Ammit](https://github.com/CappyT/ammit) – AI music blocklist for YouTube Music and Spotify
+- [Is There AI In My Playlist?](https://github.com/Oliverrex14/isthereaiinmyplaylist) – Web app to scan playlists for AI music
+- [Anti-AI Tunes](https://github.com/joaocarmo/anti-ai-tunes) – Mac menu bar app to skip AI artists in Apple Music
+- [Real Stuff](https://github.com/Resilabs/real-stuff) – Browser extension to hide AI content
 
 ## FAQ
 **Does this work in the Spotify app?**  
