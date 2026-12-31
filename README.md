@@ -89,6 +89,7 @@ These projects use [SpotifyAiArtists.csv](SpotifyAiArtists.csv) as a data source
 **Multiple platforms**
 - [Trackhop](https://github.com/xlollx/Trackhop) – Playlist sync between streaming services
 - [Ink Music](https://github.com/inkappdev/ink-music) – Music player for Android, Mac, Windows and Linux
+- [YumaPlayer](https://github.com/MuwMx/YumaPlayer) – Android music client for Spotify and YouTube Music
 - [Ammit](https://github.com/CappyT/ammit) – AI music blocklist for YouTube Music and Spotify
 - [Is There AI In My Playlist?](https://github.com/Oliverrex14/isthereaiinmyplaylist) – Web app to scan playlists for AI music
 - [Anti-AI Tunes](https://github.com/joaocarmo/anti-ai-tunes) – Mac menu bar app to skip AI artists in Apple Music
